@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kb-compressor demo</title></head>
+<body style="font-family:sans-serif;max-width:560px;margin:40px auto">
+<h1>Compress image to a KB limit</h1>
+<p>Runs fully in your browser. Full tool: <a href="https://toolskb.com">toolskb.com</a></p>
+<input type="file" id="f" accept="image/*"> Max KB <input id="kb" type="number" value="20" style="width:60px">
+<p id="out"></p>
+<script src="kb-compressor.js"></script>
+<script>
+document.getElementById('f').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = await compressToKB(file, +document.getElementById('kb').value);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(r.blob); a.download = 'compressed.jpg';
+  a.textContent = 'Download (' + (r.blob.size / 1000).toFixed(1) + ' KB, ' + r.width + '×' + r.height + ')';
+  const o = document.getElementById('out'); o.innerHTML = ''; o.appendChild(a);
+};
+</script>
+</body></html>
